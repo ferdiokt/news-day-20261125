@@ -101,7 +101,7 @@ Region counts: Americas 7, Europe 9, Middle East 6, Africa 3, Asia-Pacific 7.
 ## 13. Garment workers clash with police over pay (card)
 - Place: Gazipur, Bangladesh (Asia-Pacific); field: society; tag: REPORTED
 - Time: Wednesday morning (BST, UTC+6)
-- Fact: About 140 factories shut as workers reject a Tk17,000 monthly minimum.
+- Fact: At least 140 factories shut as workers reject a Tk17,000 monthly minimum.
 - <https://www.thedailystar.net/news/news/140-garment-factories-closed-gazipur-savar-ashulia-amid-wage-protests-4332861>
 - <http://www.tbsnews.net/economy/rmg/police-fire-tear-gas-sound-grenades-garment-workers-block-dhaka-tangail-highway-1613231>
 - <https://www.bssnews.net/news/449852>
