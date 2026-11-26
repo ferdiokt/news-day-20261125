@@ -382,13 +382,18 @@ def build():
     LY0, LY1 = 124, 410
     gap = 10
     lw = (W - 2 * M - 2 * gap) / 3
+    # the drawing takes whatever the tallest text block leaves, so no panel ends in empty space
+    hf, ff = F(NB, 31), F(NR, 15.5)
+    text_h = max(20 + 31 * len(wrap(st["head"], hf, lw - 24)) + 6 + 17.5 * len(wrap(st["fact"], ff, lw - 24))
+                 for st in leads)
+    scene_h = (LY1 - LY0) - text_h - 6 - 8 - 8
     for st, i in zip(leads, range(3)):
         x0 = M + i * (lw + gap)
         rect(x0, LY0, x0 + lw, LY1, fill=PANEL, r=4)
-        SCENES[st["scene"]](x0 + 6, LY0 + 6, lw - 12, 94)
+        SCENES[st["scene"]](x0 + 6, LY0 + 6, lw - 12, scene_h)
         circle(x0 + 22, LY0 + 22, 15, fill=PANEL)
         num_disc(x0 + 22, LY0 + 22, st["n"], r=13, fill=WHITE, fg=PANEL, size=17)
-        yy = LY0 + 108
+        yy = LY0 + 6 + scene_h + 8
         wdt = tag_chip(x0 + 12, yy, st["tag"], 10)
         fit(x0 + 18 + wdt, yy + 1, st["place"], F(NB, 13), lw - 30 - wdt, PANEL_TXT, "leadplace")
         yy = para(x0 + 12, yy + 20, st["head"], F(NB, 31), lw - 24, 31, WHITE, 3, None, f"lead{st['n']}")
@@ -485,10 +490,10 @@ def build():
     QY0 = DY1 + 8
     rect(RX, QY0, RX + RW, cards_bottom, fill=(244, 236, 220), outline=TAGC["CLAIM"], width=1, r=3)
     fit(RX + 10, QY0 + 5, "Date check: left out as other days' news", F(NB, 12.5), RW - 16, INK, "dct")
-    yy = QY0 + 22
+    yy = QY0 + 21
     for item in S.DROPPED_SHORT:
         fit(RX + 10, yy, item, F(NR, 11.5), RW - 18, INK, "dropped")
-        yy += 12
+        yy += 11.5
     if yy > cards_bottom:
         PROBLEMS.append(f"date check ends {yy:.0f} > {cards_bottom}")
 
